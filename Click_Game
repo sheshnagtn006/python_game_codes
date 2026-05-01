@@ -1,0 +1,32 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+HTML = """
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Click Game</title>
+</head>
+<body style="text-align:center; font-family:Arial;">
+    <h1>🎮 Click Game</h1>
+    <p>Score: <span id="score">0</span></p>
+    <button onclick="increaseScore()" style="font-size:20px;">Click Me!</button>
+
+    <script>
+        let score = 0;
+        function increaseScore() {
+            score++;
+            document.getElementById("score").innerText = score;
+        }
+    </script>
+</body>
+</html>
+"""
+
+@app.route("/")
+def home():
+    return render_template_string(HTML)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8080)
